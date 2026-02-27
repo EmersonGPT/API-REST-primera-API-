@@ -1,0 +1,14 @@
+from fastapi import FastAPI
+from app.controller.task_controller import router
+
+app = FastAPI(title="TaskFlow API")
+
+app.include_router(router)
+
+@app.get("/")
+def read_root():
+    return {"message": "Bienvenido a TaskFlow API"}
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)
